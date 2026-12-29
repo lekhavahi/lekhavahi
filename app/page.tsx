@@ -8,6 +8,7 @@ import { AppLink } from "./app-link";
 import { Questions } from "./questions";
 import { ReportsPreview } from "./reports-preview";
 import { AppPreview } from "./app-preview";
+import { SampleInvoice } from "./sample-invoice";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -30,9 +31,12 @@ export default function Home() {
             <p>
               {t("intro")}
             </p>
-            <a className={styles.explore} href="#preview">
-              {t("explore")} <ArrowDown aria-hidden="true" size={19} />
-            </a>
+            <div className={styles.heroActions}>
+              <a className={styles.explore} href="#preview">
+                {t("explore")} <ArrowDown aria-hidden="true" size={19} />
+              </a>
+              <SampleInvoice />
+            </div>
           </div>
           <div className={styles.art}>
             <Image

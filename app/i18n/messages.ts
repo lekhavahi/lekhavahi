@@ -109,6 +109,11 @@ export const messages = {
   payable: { en: "payable", gu: "ભરવાપાત્ર", hi: "देय" },
   reset: { en: "Restore sample amounts", gu: "નમૂનાની રકમ ફરી મૂકો", hi: "नमूने की राशियाँ वापस लाएँ" },
   invoices: { en: "Invoices", gu: "બિલ", hi: "बिल" },
+  downloadInvoice: {
+    en: "Download sample invoice (PDF)",
+    gu: "નમૂનાનું બિલ ડાઉનલોડ કરો (PDF)",
+    hi: "नमूना बिल डाउनलोड करें (PDF)",
+  },
   invoiceTitle: { en: "Create a GST invoice", gu: "GST બિલ બનાવો", hi: "GST बिल बनाएँ" },
   invoiceText: {
     en: "Add the customer and items from your stock list. LekhaVahi calculates the tax and keeps a copy of the invoice in your books.",

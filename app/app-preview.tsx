@@ -3,6 +3,7 @@
 import { useTranslation } from "@/app/i18n/language";
 import { useState } from "react";
 import { Boxes, Calculator, ReceiptText, Wallet } from "lucide-react";
+import { SampleInvoice } from "./sample-invoice";
 import styles from "./page.module.css";
 
 const features = [
@@ -84,6 +85,7 @@ export function AppPreview() {
             <div>
               <h2>{t(feature.title)}</h2>
               <p>{t(feature.description)}</p>
+              {feature.label === "invoices" && <SampleInvoice />}
             </div>
             {"rows" in feature ? (
               <div className={styles.ledger}>
