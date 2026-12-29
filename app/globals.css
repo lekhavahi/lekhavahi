@@ -1,0 +1,68 @@
+:root {
+  --forest: #142f2d;
+  --jade: #357568;
+  --ivory: #f6f1e7;
+  --gold: #d5af76;
+  --ink: #354b46;
+  --border: #d9ded5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  font-family: var(--manrope), sans-serif;
+  color: var(--forest);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--fraunces), Georgia, serif;
+  font-weight: 450;
+  font-variation-settings: "SOFT" 45, "WONK" 1;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+a, button {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--jade);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: #eddbb9;
+  color: var(--forest);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
