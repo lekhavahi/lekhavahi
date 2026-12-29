@@ -36,7 +36,7 @@
   }
 }
 
-@media (max-width: 370px) {
+@media (min-width: 371px) and (max-width: 420px) {
   .selector span {
     display: none;
   }

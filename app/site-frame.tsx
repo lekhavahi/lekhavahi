@@ -1,6 +1,7 @@
-import { Text, LanguageSelector, Navigation } from "@/app/i18n/language";
+import { Text, Navigation } from "@/app/i18n/language";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
+import { HeaderNavigation } from "./header-navigation";
 import { BrandMark } from "./brand-mark";
 import { AppLink } from "./app-link";
 import styles from "./page.module.css";
@@ -25,22 +26,11 @@ async function Copyright() {
 
 export function SiteFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className={styles.page}>
-      <header id="top" className={styles.header}>
+    <div id="top" className={styles.page}>
+      <header className={styles.header}>
         <div className={styles.container}>
           <Brand />
-          <Navigation label="main">
-            <Link href="/"><Text id="home" /></Link>
-            <Link href="/#preview"><Text id="preview" /></Link>
-            <Link href="/#reports"><Text id="reports" /></Link>
-            <Link href="/#pricing"><Text id="pricing" /></Link>
-            <Link href="/our-story"><Text id="story" /></Link>
-            <Link href="/contact"><Text id="contact" /></Link>
-          </Navigation>
-          <div className={styles.headerActions}>
-            <LanguageSelector />
-            <AppLink className={styles.open} />
-          </div>
+          <HeaderNavigation />
         </div>
       </header>
       <main>{children}</main>

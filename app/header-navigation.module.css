@@ -1,0 +1,174 @@
+.desktop nav, .actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 28px);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.desktop a {
+  padding-block: 12px;
+}
+
+.desktop a:hover, .desktop a[aria-current="page"] {
+  color: var(--jade);
+}
+
+.actions {
+  gap: 12px;
+}
+
+.open, .drawerApp {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-weight: 650;
+  padding: 12px 22px;
+  border: 1px solid var(--forest);
+  border-radius: 100px;
+}
+
+.open:hover, .drawerApp {
+  color: white;
+  background: var(--forest);
+}
+
+.toggle, .heading button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+}
+
+.toggle:hover, .heading button:hover {
+  background: #e3ede7;
+}
+
+.toggle {
+  display: none;
+}
+
+:global(html:has(#mobile-navigation[open])) {
+  overflow: hidden;
+}
+
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  width: min(88vw, 380px);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: var(--ivory);
+  color: var(--forest);
+  overscroll-behavior: contain;
+}
+
+.drawer[open] {
+  animation: slideIn 240ms ease-out;
+}
+
+.drawer::backdrop {
+  background: rgb(20 47 45 / 45%);
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 20px 24px max(24px, env(safe-area-inset-bottom));
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.heading h2 {
+  font-size: 32px;
+}
+
+.heading button {
+  background: #e3ede7;
+}
+
+.drawer nav {
+  border-top: 1px solid #dedbcf;
+  margin-bottom: 32px;
+}
+
+.drawer nav a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 4px;
+  border-bottom: 1px solid #dedbcf;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.drawer nav svg, .drawer nav a:hover, .drawer nav a[aria-current="page"] {
+  color: var(--jade);
+}
+
+.drawerApp {
+  margin-top: auto;
+  padding-block: 15px;
+}
+
+.drawerApp:hover {
+  background: var(--jade);
+}
+
+@media (max-width: 1100px) {
+  .desktop {
+    display: none;
+  }
+
+  .toggle {
+    display: flex;
+    margin-right: -8px;
+  }
+}
+
+@media (max-width: 540px) {
+  .actions {
+    gap: 6px;
+  }
+
+  .open {
+    padding: 10px 12px;
+    font-size: 14px;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 420px) {
+  .open {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 370px) {
+  .open {
+    display: none;
+  }
+}

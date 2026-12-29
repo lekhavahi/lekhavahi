@@ -1,5 +1,8 @@
 export const messages = {
   language: { en: "Translate", gu: "ભાષા બદલો", hi: "भाषा बदलें" },
+  menu: { en: "Menu", gu: "મેનુ", hi: "मेन्यू" },
+  openMenu: { en: "Open menu", gu: "મેનુ ખોલો", hi: "मेन्यू खोलें" },
+  closeMenu: { en: "Close menu", gu: "મેનુ બંધ કરો", hi: "मेन्यू बंद करें" },
   home: { en: "Home", gu: "મુખ્ય પૃષ્ઠ", hi: "मुखपृष्ठ" },
   preview: { en: "App preview", gu: "એપની ઝલક", hi: "ऐप की झलक" },
   reports: { en: "Reports", gu: "અહેવાલો", hi: "रिपोर्ट" },
