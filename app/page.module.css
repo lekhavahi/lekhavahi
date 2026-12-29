@@ -7,15 +7,14 @@
   border-bottom: 1px solid #dedbcf;
 }
 
-.header .container,
-.page footer {
+.header .container {
   display: flex;
   justify-content: space-between;
   align-items: center;
   min-height: 88px;
 }
 
-.brand, .open, .explore, .page footer a, .controls button {
+.brand, .open, .explore, .controls button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -34,16 +33,16 @@
 
 .header nav {
   display: flex;
-  gap: 40px;
+  gap: clamp(16px, 2.5vw, 40px);
   font-size: 15px;
   font-weight: 600;
 }
 
-.header nav a, .page footer a {
+.header nav a {
   padding-block: 12px;
 }
 
-.header nav a:hover, .page footer a:hover {
+.header nav a:hover {
   color: var(--jade);
 }
 
@@ -512,8 +511,62 @@
   transform: translate(2px, -2px);
 }
 
-.page footer {
+.assistance {
   border-top: 1px solid #dedbcf;
+}
+
+.assistance .container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding-block: clamp(56px, 7vw, 100px);
+}
+
+.assistance .container > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  scroll-margin-top: 32px;
+}
+
+.assistance .container > div:first-child {
+  padding-right: 8%;
+}
+
+.assistance .container > div:last-child {
+  padding-left: 8%;
+  border-left: 1px solid #dedbcf;
+}
+
+.assistance p {
+  max-width: 26em;
+  margin-block: 20px 28px;
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: clamp(16px, 1.25vw, 18px);
+  flex: 1;
+}
+
+.assistance a {
+  font-size: 16px;
+  padding: 15px 24px;
+}
+
+@media (max-width: 800px) {
+  .assistance .container {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    gap: 40px;
+  }
+
+  .assistance .container > div:first-child {
+    padding-right: 0;
+  }
+
+  .assistance .container > div:last-child {
+    border-left: 0;
+    border-top: 1px solid #dedbcf;
+    padding: 40px 0 0;
+  }
 }
 
 @media (max-width: 1000px) {
@@ -522,7 +575,7 @@
   }
 
   .header nav {
-    gap: 24px;
+    gap: 16px;
   }
 
   .intro p, .detail p {
@@ -637,7 +690,7 @@
     font-size: 14px;
   }
 
-  .header nav, .controls button, .page footer a:not(.brand) {
+  .header nav, .controls button {
     font-size: 14px;
   }
 
@@ -667,7 +720,7 @@
   .header nav {
     gap: 0;
     justify-content: space-between;
-    font-size: clamp(12px, 3.6vw, 14px);
+    font-size: clamp(12px, 3.4vw, 14px);
   }
 
   .header nav a:first-child {
@@ -677,4 +730,13 @@
   .answers summary {
     font-size: 16px;
   }
+}
+
+.readStory {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--jade);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

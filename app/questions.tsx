@@ -23,11 +23,11 @@ const questions = [
 
 export function Questions() {
   return (
-    <section className={styles.questions} aria-labelledby="questions-title">
+    <section className={styles.questions} id="questions" aria-labelledby="questions-title">
       <div className={styles.container}>
         <div>
           <h2 id="questions-title">Common questions</h2>
-          <Link href="/contact">Ask our sales team</Link>
+          <Link href="#support">Get help with LekhaVahi</Link>
         </div>
         <div className={styles.answers}>
           {questions.map(({ question, answer }) => (

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowDown } from "lucide-react";
 import { AppLink } from "./app-link";
 import { Questions } from "./questions";
@@ -68,10 +69,33 @@ export default function Home() {
               how your invoices, payments, and GST records fit together.
             </blockquote>
             <p className={styles.signature}>Founder</p>
+            <Link className={styles.readStory} href="/our-story">Read our story</Link>
           </div>
         </div>
       </section>
       <Questions />
+      <section className={styles.assistance} aria-label="Pricing and support">
+        <div className={styles.container}>
+          <div id="pricing">
+            <h2>Pricing</h2>
+            <p>
+              Tell us how many GST registrations you manage and who needs access.
+              Our sales team can explain plan options, billing and costs for your business.
+            </p>
+            <Link className={styles.explore} href="/contact">Talk to sales</Link>
+          </div>
+          <div id="support">
+            <h2>Support</h2>
+            <p>
+              Need help with an invoice, a payment or your GST summary?
+              Tell us what you were trying to do and where you got stuck.
+            </p>
+            <a className={styles.open} href="mailto:sales@lekhavahi.in?subject=LekhaVahi%20support">
+              Email support
+            </a>
+          </div>
+        </div>
+      </section>
       <section className={styles.closing} aria-labelledby="closing-title">
         <div className={styles.container}>
           <h2 id="closing-title">Ready to open your <em>vahi?</em></h2>
