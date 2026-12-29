@@ -1,3 +1,4 @@
+import { Text, LanguageSelector, Navigation } from "@/app/i18n/language";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { BrandMark } from "./brand-mark";
@@ -28,15 +29,18 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       <header id="top" className={styles.header}>
         <div className={styles.container}>
           <Brand />
-          <nav aria-label="Main">
-            <Link href="/">Home</Link>
-            <Link href="/#preview">App preview</Link>
-            <Link href="/#reports">Reports</Link>
-            <Link href="/#pricing">Pricing</Link>
-            <Link href="/our-story">Our story</Link>
-            <Link href="/contact">Contact us</Link>
-          </nav>
-          <AppLink className={styles.open} />
+          <Navigation label="main">
+            <Link href="/"><Text id="home" /></Link>
+            <Link href="/#preview"><Text id="preview" /></Link>
+            <Link href="/#reports"><Text id="reports" /></Link>
+            <Link href="/#pricing"><Text id="pricing" /></Link>
+            <Link href="/our-story"><Text id="story" /></Link>
+            <Link href="/contact"><Text id="contact" /></Link>
+          </Navigation>
+          <div className={styles.headerActions}>
+            <LanguageSelector />
+            <AppLink className={styles.open} />
+          </div>
         </div>
       </header>
       <main>{children}</main>
@@ -46,32 +50,32 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
             <div className={footer.identity}>
               <Brand />
               <span lang="gu">લેખાવહી</span>
-              <p>Bookkeeping for Indian businesses.</p>
+              <p><Text id="tagline" /></p>
             </div>
-            <nav aria-label="Product">
-              <h2>Product</h2>
-              <Link href="/#preview">App preview</Link>
-              <Link href="/#reports">Reports</Link>
-              <Link href="/#pricing">Pricing</Link>
+            <Navigation label="product">
+              <h2><Text id="product" /></h2>
+              <Link href="/#preview"><Text id="preview" /></Link>
+              <Link href="/#reports"><Text id="reports" /></Link>
+              <Link href="/#pricing"><Text id="pricing" /></Link>
               <AppLink />
-            </nav>
-            <nav aria-label="Help">
-              <h2>Help</h2>
-              <Link href="/#support">Support</Link>
-              <Link href="/#questions">Common questions</Link>
-              <Link href="/contact">Contact us</Link>
+            </Navigation>
+            <Navigation label="help">
+              <h2><Text id="help" /></h2>
+              <Link href="/#support"><Text id="support" /></Link>
+              <Link href="/#questions"><Text id="questions" /></Link>
+              <Link href="/contact"><Text id="contact" /></Link>
               <a href="mailto:sales@lekhavahi.in">sales@lekhavahi.in</a>
-            </nav>
-            <nav aria-label="About LekhaVahi">
+            </Navigation>
+            <Navigation label="about">
               <h2>LekhaVahi</h2>
-              <Link href="/our-story">Our story</Link>
-              <a href={`${publishedPages}/privacy-policy`}>Privacy policy</a>
-              <a href={`${publishedPages}/terms-and-conditions`}>Terms and conditions</a>
-            </nav>
+              <Link href="/our-story"><Text id="story" /></Link>
+              <a href={`${publishedPages}/privacy-policy`}><Text id="privacy" /></a>
+              <a href={`${publishedPages}/terms-and-conditions`}><Text id="terms" /></a>
+            </Navigation>
           </div>
           <div className={footer.bottom}>
             <Copyright />
-            <a href="#top">Back to top</a>
+            <a href="#top"><Text id="top" /></a>
           </div>
         </div>
       </footer>

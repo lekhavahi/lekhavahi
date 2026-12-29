@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 
 export type ContactState = {
   sent?: boolean;
-  error?: string;
+  error?: "nameError" | "businessError" | "addressError" | "phoneError" | "messageError" | "sendError";
   values?: { name: string; businessName: string; address: string; phone: string; message: string };
 };
 
@@ -22,27 +22,27 @@ export async function sendMessage(
   const values = { name, businessName, address, phone, message };
 
   if (!name || name.length > 100 || /[\r\n]/.test(name)) {
-    return { values, error: "Enter your name using up to 100 characters." };
+    return { values, error: "nameError" };
   }
   if (!businessName || businessName.length > 150 || /[\r\n]/.test(businessName)) {
-    return { values, error: "Enter your business name using up to 150 characters." };
+    return { values, error: "businessError" };
   }
   if (!address || address.length > 500) {
-    return { values, error: "Enter your business address using up to 500 characters." };
+    return { values, error: "addressError" };
   }
   const digits = phone.replace(/\D/g, "");
   if (phone.length > 30 || !/^\+?[0-9 ().-]+$/.test(phone) || digits.length < 7 || digits.length > 15) {
-    return { values, error: "Enter a phone number with 7 to 15 digits." };
+    return { values, error: "phoneError" };
   }
   if (message.length > 3000) {
-    return { values, error: "Keep your message within 3,000 characters." };
+    return { values, error: "messageError" };
   }
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM_EMAIL;
-  const failure = {
+  const failure: ContactState = {
     values,
-    error: "We couldn’t send your message. Try again or email sales@lekhavahi.in.",
+    error: "sendError",
   };
   if (!apiKey || !from) return failure;
 

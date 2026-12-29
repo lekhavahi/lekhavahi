@@ -1,69 +1,71 @@
 "use client";
 
+import { useTranslation } from "@/app/i18n/language";
 import { useState } from "react";
 import { Boxes, Calculator, ReceiptText, Wallet } from "lucide-react";
 import styles from "./page.module.css";
 
 const features = [
   {
-    label: "GST summary",
+    label: "gst",
     icon: Calculator,
-    title: "How much GST do I owe?",
-    description: "Enter the GST on your sales and the eligible input tax credit (ITC) on your purchases for the same period. Change either amount to see your estimate instantly.",
+    title: "gstTitle",
+    description: "gstText",
   },
   {
-    label: "Invoices",
+    label: "invoices",
     icon: ReceiptText,
-    title: "Create a GST invoice",
-    description: "Add the customer and items from your stock list. LekhaVahi calculates the tax and keeps a copy of the invoice in your books.",
-    example: "Sales invoice",
+    title: "invoiceTitle",
+    description: "invoiceText",
+    example: "invoice",
     reference: "INV-1042",
     rows: [
-      ["Customer", "Patel Stores"],
-      ["Toor dal · 20 kg", "₹3,200"],
-      ["GST · 5%", "₹160"],
+      ["customer", "Patel Stores"],
+      ["dal", "₹3,200"],
+      ["gstRate", "₹160"],
     ],
-    total: ["Invoice total", "₹3,360"],
+    total: ["invoiceTotal", "₹3,360"],
   },
   {
-    label: "Payments",
+    label: "payments",
     icon: Wallet,
-    title: "See who still owes you",
-    description: "Record a payment against an invoice, even when a customer pays in instalments. Check the outstanding amount before you follow up.",
-    example: "Customer balance",
+    title: "paymentTitle",
+    description: "paymentText",
+    example: "balance",
     reference: "Patel Stores",
     rows: [
-      ["Invoice INV-1042", "₹3,360"],
-      ["Payment by UPI", "₹2,000"],
-      ["Cash payment", "₹500"],
+      ["bill", "₹3,360"],
+      ["upi", "₹2,000"],
+      ["cash", "₹500"],
     ],
-    total: ["Still to collect", "₹860"],
+    total: ["collect", "₹860"],
   },
   {
-    label: "Inventory",
+    label: "stock",
     icon: Boxes,
-    title: "Check what’s in stock",
-    description: "See how purchases and sales affect the quantity of each item. Check the balance before you place your next order.",
-    example: "Stock movement",
-    reference: "Toor dal",
+    title: "stockTitle",
+    description: "stockText",
+    example: "movement",
+    reference: "dal",
     rows: [
-      ["Opening stock", "50 kg"],
-      ["Purchased", "+ 40 kg"],
-      ["Sold", "− 20 kg"],
+      ["initial", "50 kg"],
+      ["bought", "+ 40 kg"],
+      ["sold", "− 20 kg"],
     ],
-    total: ["In stock", "70 kg"],
+    total: ["available", "70 kg"],
   },
-];
+] as const;
 
 export function AppPreview() {
+  const t = useTranslation();
   const [active, setActive] = useState(0);
   const feature = features[active];
   const [amounts, setAmounts] = useState(periods);
 
   return (
-    <section className={styles.preview} id="preview" aria-label="App preview">
+    <section className={styles.preview} id="preview" aria-label={t("preview")}>
       <div className={styles.container}>
-        <div className={styles.controls} role="group" aria-label="Choose a feature">
+        <div className={styles.controls} role="group" aria-label={t("chooseFeature")}>
           {features.map(({ label, icon: Icon }, index) => (
             <button
               key={label}
@@ -73,24 +75,24 @@ export function AppPreview() {
               onClick={() => setActive(index)}
             >
               <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
-              {label}
+              {t(label)}
             </button>
           ))}
         </div>
-        <div id="example" aria-live={feature.rows ? "polite" : "off"}>
+        <div id="example" aria-live={"rows" in feature ? "polite" : "off"}>
           <div className={styles.detail} key={feature.label}>
             <div>
-              <h2>{feature.title}</h2>
-              <p>{feature.description}</p>
+              <h2>{t(feature.title)}</h2>
+              <p>{t(feature.description)}</p>
             </div>
-            {feature.rows ? (
+            {"rows" in feature ? (
               <div className={styles.ledger}>
-                <h3>{feature.example}<span>{feature.reference}</span></h3>
+                <h3>{t(feature.example)}<span>{feature.reference === "dal" ? t("dal") : feature.reference}</span></h3>
                 <dl>
                   {[...feature.rows, feature.total].map(([label, value]) => (
                     <div key={label}>
-                      <dt>{label}</dt>
-                      <dd>{value}</dd>
+                      <dt>{t(label)}{label === "dal" && ` · 20 ${t("kg")}`}{label === "bill" && " INV-1042"}</dt>
+                      <dd>{value.replace("kg", t("kg"))}</dd>
                     </div>
                   ))}
                 </dl>
@@ -105,9 +107,11 @@ export function AppPreview() {
   );
 }
 
-const periods = [
-  { label: "April", sales: "18400", purchases: "11200", payable: [1200, 3000, 3000] },
-  { label: "Apr–Jun", sales: "58200", purchases: "35800", payable: [4400, 9000, 9000] },
+type Period = { label: "april" | "quarter"; sales: string; purchases: string; payable: readonly number[] };
+
+const periods: Period[] = [
+  { label: "april", sales: "18400", purchases: "11200", payable: [1200, 3000, 3000] },
+  { label: "quarter", sales: "58200", purchases: "35800", payable: [4400, 9000, 9000] },
 ];
 
 const rupees = new Intl.NumberFormat("en-IN", {
@@ -126,9 +130,10 @@ function toPaise(value: string) {
 }
 
 function GstSummary({ amounts, setAmounts }: {
-  amounts: typeof periods;
-  setAmounts: (amounts: typeof periods) => void;
+  amounts: Period[];
+  setAmounts: (amounts: Period[]) => void;
 }) {
+  const t = useTranslation();
   const [index, setIndex] = useState(0);
   const period = amounts[index];
   const sample = periods[index];
@@ -144,8 +149,8 @@ function GstSummary({ amounts, setAmounts }: {
   return (
     <div className={`${styles.ledger} ${styles.gst}`}>
       <div className={styles.gstHeader}>
-        <h3>GST summary</h3>
-        <div className={styles.periods} role="group" aria-label="GST period">
+        <h3>{t("gst")}</h3>
+        <div className={styles.periods} role="group" aria-label={t("period")}>
           {periods.map((option, i) => (
             <button
               key={option.label}
@@ -153,14 +158,14 @@ function GstSummary({ amounts, setAmounts }: {
               aria-pressed={index === i}
               onClick={() => setIndex(i)}
             >
-              {option.label}
+              {t(option.label)}
             </button>
           ))}
         </div>
       </div>
       <div className={styles.gstInputs}>
         <label>
-          GST on sales (₹)
+          {t("salesGst")}
           <input
             inputMode="decimal"
             value={period.sales}
@@ -170,7 +175,7 @@ function GstSummary({ amounts, setAmounts }: {
           />
         </label>
         <label>
-          Eligible purchase GST (₹)
+          {t("purchaseGst")}
           <input
             inputMode="decimal"
             value={period.purchases}
@@ -181,24 +186,24 @@ function GstSummary({ amounts, setAmounts }: {
         </label>
       </div>
       <output className={styles.estimate}>
-        Estimated GST payable
+        {t("estimate")}
         <strong>{net === null ? "—" : rupees.format(Math.max(net, 0) / 100)}</strong>
         {net !== null && net < 0 && (
-          <span>Estimated unused credit {rupees.format(-net / 100)}</span>
+          <span>{t("unused")} {rupees.format(-net / 100)}</span>
         )}
       </output>
       <div className={styles.gstHelp} id="gst-hint">
         {net === null
-          ? "Enter both amounts in rupees, using up to 12 digits and two decimal places. Enter 0 if none."
-          : "This estimate assumes you can apply all eligible credit. Actual GST depends on how credit applies across IGST, CGST and SGST."}
+          ? t("invalid")
+          : t("gstHint")}
       </div>
       {isSample ? (
         <details>
-          <summary>See sample tax breakdown</summary>
+          <summary>{t("breakdown")}</summary>
           <dl>
             {["IGST", "CGST", "SGST"].map((label, i) => (
               <div key={label}>
-                <dt>{label} payable</dt>
+                <dt>{label} {t("payable")}</dt>
                 <dd>{rupees.format(sample.payable[i])}</dd>
               </div>
             ))}
@@ -210,7 +215,7 @@ function GstSummary({ amounts, setAmounts }: {
           className={styles.reset}
           onClick={() => setAmounts(amounts.map((item, i) => i === index ? sample : item))}
         >
-          Restore sample amounts
+          {t("reset")}
         </button>
       )}
     </div>

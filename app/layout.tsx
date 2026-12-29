@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { LanguageProvider } from "./i18n/language";
 import { SiteFrame } from "./site-frame";
 import "./globals.css";
 
@@ -13,6 +14,13 @@ const gujarati = localFont({
   src: "./fonts/noto-sans-gujarati.woff2",
   variable: "--gujarati",
   weight: "400 700",
+  preload: false,
+});
+
+const hindi = localFont({
+  src: "../node_modules/@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2",
+  variable: "--hindi",
+  weight: "100 900",
   preload: false,
 });
 
@@ -39,9 +47,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${manrope.variable} ${fraunces.variable} ${gujarati.variable}`}>
+    <html lang="en-IN" className={`${manrope.variable} ${fraunces.variable} ${gujarati.variable} ${hindi.variable}`}>
       <body>
-        <SiteFrame>{children}</SiteFrame>
+        <LanguageProvider>
+          <SiteFrame>{children}</SiteFrame>
+        </LanguageProvider>
       </body>
     </html>
   );

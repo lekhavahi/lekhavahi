@@ -1,9 +1,13 @@
+"use client";
+
+import { useTranslation } from "@/app/i18n/language";
 import { ArrowUpRight } from "lucide-react";
 
 export function AppLink({ className }: { className?: string }) {
+  const t = useTranslation();
   return (
     <a className={className} href="https://app.lekhavahi.in">
-      Open app <ArrowUpRight aria-hidden="true" size={18} />
+      {t("open")} <ArrowUpRight aria-hidden="true" size={18} />
     </a>
   );
 }
