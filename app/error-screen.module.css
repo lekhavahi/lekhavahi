@@ -1,0 +1,240 @@
+.screen {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100svh;
+  align-content: center;
+  overflow: hidden;
+  padding: 112px 7vw 64px;
+  background:
+    radial-gradient(ellipse at 68% 48%, #e8efe9 0, rgb(232 239 233 / 0%) 36rem),
+    var(--ivory, #f6f1e7);
+  color: var(--forest, #142f2d);
+  font-family: var(--manrope, Arial), sans-serif;
+}
+
+.brand {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  transform: translateX(-50%);
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.brand svg {
+  width: 42px;
+  height: auto;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(36px, 7vw, 100px);
+  width: min(1060px, 100%);
+  margin-inline: auto;
+}
+
+.art {
+  width: min(100%, 460px);
+  margin-inline: auto;
+  animation: arrive 700ms ease-out both;
+}
+
+.art svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.halo {
+  fill: #e8efe9;
+}
+
+.orbit {
+  fill: none;
+  stroke: #c9d8d0;
+  stroke-dasharray: 2 9;
+  stroke-width: 1.5;
+}
+
+.spark {
+  fill: var(--gold, #d5af76);
+}
+
+.shadow {
+  fill: #cbd9d0;
+  opacity: 0.65;
+}
+
+.sheet {
+  fill: var(--ivory, #f6f1e7);
+  stroke: var(--forest, #142f2d);
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+
+.fold, .rule {
+  fill: none;
+  stroke: #9ab8aa;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.chart {
+  fill: none;
+  stroke: var(--jade, #357568);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+
+.alert {
+  fill: var(--gold, #d5af76);
+  stroke: var(--ivory, #f6f1e7);
+  stroke-width: 7;
+}
+
+.alertMark {
+  fill: none;
+  stroke: var(--forest, #142f2d);
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.copy {
+  max-width: 460px;
+  animation: arrive 700ms 100ms ease-out both;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--jade, #357568);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.11em;
+}
+
+.eyebrow span {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  border: 1px solid #b5c9bf;
+  border-radius: 100px;
+  padding-inline: 12px;
+  letter-spacing: 0.04em;
+}
+
+.copy h1 {
+  margin-top: 20px;
+  font-family: var(--fraunces, Georgia), serif;
+  font-size: clamp(44px, 5.2vw, 70px);
+  font-weight: 450;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.message {
+  max-width: 29em;
+  margin-top: 20px;
+  color: var(--ink, #354b46);
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 30px;
+}
+
+.retryButton, .homeLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 100px;
+  font-weight: 700;
+}
+
+.retryButton {
+  border: 1px solid var(--forest, #142f2d);
+  padding: 15px 23px;
+  background: var(--forest, #142f2d);
+  color: white;
+}
+
+.retryButton:hover {
+  border-color: var(--jade, #357568);
+  background: var(--jade, #357568);
+}
+
+.homeLink {
+  color: var(--jade, #357568);
+  padding-block: 12px;
+}
+
+.homeLink:hover {
+  color: var(--forest, #142f2d);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@media (max-width: 760px) {
+  .screen {
+    padding: 100px 7vw 48px;
+  }
+
+  .brand {
+    top: 24px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 520px;
+  }
+
+  .art {
+    width: min(72%, 300px);
+  }
+
+  .copy {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .eyebrow, .actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .screen {
+    padding-inline: 24px;
+  }
+
+  .art {
+    width: min(82%, 280px);
+  }
+
+  .copy h1 {
+    font-size: 42px;
+  }
+}

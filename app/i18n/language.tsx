@@ -48,7 +48,14 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = `${language}-IN`;
-    const title = pathname === "/contact" ? "contact" : pathname === "/our-story" ? "story" : "tagline";
+    document.body.classList.toggle(
+      "page-not-found",
+      !["/", "/contact", "/our-story"].includes(pathname),
+    );
+    const title = pathname === "/contact" ? "contact"
+      : pathname === "/our-story" ? "story"
+      : pathname === "/" ? "tagline"
+      : "notFoundTitle";
     const text = messages[title][language].replace(/[.।]$/, "");
     document.title = title === "tagline" ? `LekhaVahi | ${text}` : `${text} | LekhaVahi`;
   }, [language, pathname]);

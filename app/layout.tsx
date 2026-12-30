@@ -41,6 +41,10 @@ const fraunces = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://lekhavahi.in"),
+  alternates: {
+    canonical: "/",
+  },
   title: "LekhaVahi | Bookkeeping for Indian businesses",
   description: "Create invoices, track payments and stock, and review GST for your business in one digital vahi.",
 };
