@@ -3,7 +3,7 @@ export const plans = [
     id: "free",
     name: "Free",
     price: 0,
-    features: ["freeLimit", "freeInvoices", "gstAndPayments", "freeStock"],
+    features: ["freeInvoices", "freeLimit", "gstAndPayments", "freeStock"],
   },
   {
     id: "advance",

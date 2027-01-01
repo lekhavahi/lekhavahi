@@ -63,7 +63,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
               <h2>
                 <Text id="help" />
               </h2>
-              <Link href="/#support">
+              <Link href="/support">
                 <Text id="support" />
               </Link>
               <Link href="/#questions">

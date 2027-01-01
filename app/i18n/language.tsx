@@ -21,6 +21,7 @@ const pageTitles: Record<string, Message> = {
   "/contact": "contact",
   "/our-story": "story",
   "/pricing": "pricing",
+  "/support": "support",
 };
 const storageKey = "lekhavahi.language";
 let current: Language = "en";
@@ -79,8 +80,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+export function useLanguage() {
+  return useContext(LanguageContext);
+}
+
 export function useTranslation() {
-  const language = useContext(LanguageContext);
+  const language = useLanguage();
   return (key: Message) => messages[key][language];
 }
 

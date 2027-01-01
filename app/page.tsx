@@ -97,12 +97,9 @@ export default function Home() {
           <div id="support">
             <h2>{t("support")}</h2>
             <p>{t("supportText")}</p>
-            <a
-              className={styles.open}
-              href="mailto:sales@lekhavahi.in?subject=LekhaVahi%20support"
-            >
-              {t("emailSupport")}
-            </a>
+            <Link className={styles.open} href="/support">
+              {t("raiseTicket")}
+            </Link>
           </div>
         </div>
       </section>

@@ -35,7 +35,7 @@ export function Questions() {
       <div className={styles.container}>
         <div>
           <h2 id="questions-title">{t("questions")}</h2>
-          <Link href="#support">{t("getHelp")}</Link>
+          <Link href="/support">{t("getHelp")}</Link>
         </div>
         <div className={styles.answers}>
           {questions.map(({ question, answer }) => (
