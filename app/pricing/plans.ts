@@ -15,7 +15,12 @@ export const plans = [
     id: "professional",
     name: "Professional",
     price: 249,
-    features: ["professionalLimit", "professionalInvoices", "reconcile", "customReports"],
+    features: [
+      "professionalLimit",
+      "professionalInvoices",
+      "reconcile",
+      "customReports",
+    ],
   },
 ] as const;
 

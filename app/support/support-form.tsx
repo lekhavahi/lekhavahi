@@ -23,7 +23,9 @@ export function SupportForm() {
         <div className={styles.confirmation} role="status">
           <CheckCircle2 size={32} aria-hidden="true" />
           <h2>{t("ticketCreated")}</h2>
-          <p>{t("ticketNumber")} <strong>{state.ticket}</strong></p>
+          <p>
+            {t("ticketNumber")} <strong>{state.ticket}</strong>
+          </p>
           <p>{t("ticketConfirmation")}</p>
         </div>
       ) : (
@@ -32,11 +34,34 @@ export function SupportForm() {
           <input name="website" hidden autoComplete="off" />
           <label>
             {t("name")}
-            <input name="name" autoComplete="name" maxLength={100} required defaultValue={state.values?.name} />
+            <input
+              name="name"
+              autoComplete="name"
+              maxLength={100}
+              required
+              defaultValue={state.values?.name}
+            />
           </label>
           <label>
             {t("ticketEmail")}
-            <input name="email" type="email" autoComplete="email" maxLength={254} required defaultValue={state.values?.email} />
+            <input
+              name="email"
+              type="email"
+              autoComplete="email"
+              maxLength={254}
+              required
+              defaultValue={state.values?.email}
+            />
+          </label>
+          <label>
+            {t("registeredMobile")}
+            <input
+              name="mobile"
+              type="tel"
+              autoComplete="tel"
+              maxLength={20}
+              defaultValue={state.values?.mobile}
+            />
           </label>
           <label>
             {t("registeredBusiness")}
@@ -74,11 +99,22 @@ export function SupportForm() {
           </label>
           <label>
             {t("ticketSubject")}
-            <input name="subject" maxLength={120} required defaultValue={state.values?.subject} />
+            <input
+              name="subject"
+              maxLength={120}
+              required
+              defaultValue={state.values?.subject}
+            />
           </label>
           <label>
             {t("ticketDetails")}
-            <textarea name="details" rows={6} maxLength={3000} required defaultValue={state.values?.details} />
+            <textarea
+              name="details"
+              rows={6}
+              maxLength={3000}
+              required
+              defaultValue={state.values?.details}
+            />
           </label>
           {state.error && <p role="alert">{t(state.error)}</p>}
           <button type="submit" disabled={pending}>

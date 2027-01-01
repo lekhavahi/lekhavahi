@@ -6,6 +6,7 @@ export type TicketDetails = {
   gstin: string;
   address: string;
   email: string;
+  mobile: string;
   subject: string;
   details: string;
   language: keyof typeof messages.ticketIntro;
@@ -13,20 +14,29 @@ export type TicketDetails = {
 
 function escapeHtml(value: string) {
   const entities: Record<string, string> = {
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
   };
   return value.replace(/[&<>"']/g, (char) => entities[char]);
 }
 
-export function ticketEmail(ticket: string, values: TicketDetails, admin: boolean) {
+export function ticketEmail(
+  ticket: string,
+  values: TicketDetails,
+  admin: boolean,
+) {
   const language = admin ? "en" : values.language;
   const title = admin ? "New support ticket" : messages.ticketCreated[language];
   const intro = admin
-    ? "Verify the business details and account email against the LekhaVahi registration before sharing account information. Reply to this email to contact the requester."
+    ? `GSTIN and registered ${values.mobile ? "mobile" : "email"} matched an active LekhaVahi registration. Verify the requester’s identity before sharing account information.`
     : messages.ticketConfirmation[language];
   const fields = [
     [messages.name[language], values.name],
     [messages.ticketEmail[language], values.email],
+    ...(values.mobile ? [[messages.phone[language], values.mobile]] : []),
     [messages.registeredBusiness[language], values.businessName],
     ["GSTIN", values.gstin],
     [messages.registeredAddress[language], values.address],
@@ -42,11 +52,15 @@ export function ticketEmail(ticket: string, values: TicketDetails, admin: boolea
     intro,
   ].join("\n\n");
 
-  const rows = fields.map(([key, value]) => `
+  const rows = fields
+    .map(
+      ([key, value]) => `
     <tr><td style="padding:14px 0;border-top:1px solid #d9ded5">
       <div style="font-size:13px;color:#357568;font-weight:bold">${key}</div>
       <div style="margin-top:5px;overflow-wrap:anywhere;word-break:break-word">${escapeHtml(value).replace(/\r?\n/g, "<br>")}</div>
-    </td></tr>`).join("");
+    </td></tr>`,
+    )
+    .join("");
 
   const html = `<!doctype html>
 <html lang="${language}"><body style="margin:0;background:#f6f1e7;color:#142f2d;font:16px/1.55 Arial,sans-serif">

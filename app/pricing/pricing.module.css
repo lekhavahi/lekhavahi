@@ -10,7 +10,8 @@
   text-wrap: balance;
 }
 
-.intro, .custom p {
+.intro,
+.custom p {
   color: var(--ink);
   line-height: 1.65;
   font-size: 17px;
@@ -38,7 +39,8 @@
   border-radius: 18px;
 }
 
-.plan h2, .custom h2 {
+.plan h2,
+.custom h2 {
   font-size: 32px;
 }
 
@@ -53,7 +55,7 @@
 .price strong {
   font-size: 48px;
   font-weight: 650;
-  letter-spacing: -.05em;
+  letter-spacing: -0.05em;
   color: var(--forest);
 }
 
@@ -97,7 +99,8 @@
   text-align: center;
 }
 
-.action:hover, .custom .action {
+.action:hover,
+.custom .action {
   background: var(--forest);
   color: white;
 }

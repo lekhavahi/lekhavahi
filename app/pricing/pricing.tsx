@@ -21,7 +21,11 @@ export function Pricing() {
               <strong>₹{price}</strong> {t("perMonth")}
             </p>
             <p className={styles.included}>
-              {id === "free" ? t("included") : id === "advance" ? t("plusFree") : t("plusAdvance")}
+              {id === "free"
+                ? t("included")
+                : id === "advance"
+                  ? t("plusFree")
+                  : t("plusAdvance")}
             </p>
             <ul>
               {features.map((feature) => (
