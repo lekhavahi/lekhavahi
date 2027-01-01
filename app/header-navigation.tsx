@@ -7,7 +7,6 @@ import {
   BookOpen,
   ChartNoAxesCombined,
   House,
-  LifeBuoy,
   Mail,
   Menu,
   ReceiptIndianRupee,
@@ -24,7 +23,6 @@ const links = [
   { label: "reports", href: "/#reports", icon: ChartNoAxesCombined },
   { label: "pricing", href: "/pricing", icon: ReceiptIndianRupee },
   { label: "story", href: "/our-story", icon: BookOpen },
-  { label: "support", href: "/support", icon: LifeBuoy },
   { label: "contact", href: "/contact", icon: Mail },
 ] as const;
 
