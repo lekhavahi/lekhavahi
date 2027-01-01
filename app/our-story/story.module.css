@@ -13,7 +13,8 @@
   text-wrap: balance;
 }
 
-.story p, .story dd {
+.story p,
+.story dd {
   color: var(--ink);
   line-height: 1.7;
   font-size: clamp(16px, 1.3vw, 19px);
@@ -34,7 +35,8 @@
   color: var(--forest);
 }
 
-.hero, .chapter {
+.hero,
+.chapter {
   display: grid;
   grid-template-columns: 38% 54%;
   justify-content: space-between;
@@ -55,11 +57,15 @@
 .hero .tagline {
   margin-top: 16px;
   color: var(--forest);
-  font: 450 clamp(22px, 2vw, 29px)/1.3 var(--fraunces), Georgia, serif;
-  letter-spacing: -.02em;
+  font:
+    450 clamp(22px, 2vw, 29px)/1.3 var(--fraunces),
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
 }
 
-.tagline em, .gujarati {
+.tagline em,
+.gujarati {
   color: var(--jade);
 }
 
@@ -84,21 +90,29 @@
   text-decoration: underline;
 }
 
-.chapter, .verse, .note {
+.chapter,
+.verse,
+.note {
   scroll-margin-top: 24px;
 }
 
-.chapter + .chapter, .note {
+.chapter + .chapter,
+.note {
   border-top: 1px solid #d7d7c9;
 }
 
 .gujarati {
   display: block;
-  font: 500 28px var(--gujarati), sans-serif;
+  font:
+    500 28px var(--gujarati),
+    sans-serif;
   margin-bottom: 12px;
 }
 
-.story dl, .story dd, .story figure, .story blockquote {
+.story dl,
+.story dd,
+.story figure,
+.story blockquote {
   margin: 0;
 }
 
@@ -114,13 +128,18 @@
 
 .words dt {
   color: var(--forest);
-  font: 500 26px var(--fraunces), Georgia, serif;
+  font:
+    500 26px var(--fraunces),
+    Georgia,
+    serif;
   margin-bottom: 8px;
 }
 
 .words span {
   margin-left: 8px;
-  font: 500 20px var(--gujarati), sans-serif;
+  font:
+    500 20px var(--gujarati),
+    sans-serif;
   color: var(--jade);
 }
 
@@ -182,11 +201,14 @@
 
 .verse blockquote {
   margin-block: 32px 16px;
-  font: 500 clamp(24px, 3vw, 44px)/1.65 var(--gujarati), sans-serif;
+  font:
+    500 clamp(24px, 3vw, 44px)/1.65 var(--gujarati),
+    sans-serif;
   color: var(--gold);
 }
 
-.verse a, .verse a:hover {
+.verse a,
+.verse a:hover {
   color: var(--ivory);
   font-size: 15px;
   text-decoration-color: #86b8a8;
@@ -254,7 +276,10 @@
 }
 
 .note blockquote p {
-  font: italic 400 clamp(20px, 1.6vw, 24px)/1.55 var(--fraunces), Georgia, serif;
+  font:
+    italic 400 clamp(20px, 1.6vw, 24px)/1.55 var(--fraunces),
+    Georgia,
+    serif;
   color: var(--ink);
 }
 
@@ -290,7 +315,8 @@
     width: min(90%, 600px);
   }
 
-  .hero, .chapter {
+  .hero,
+  .chapter {
     grid-template-columns: 1fr;
     gap: 28px;
   }

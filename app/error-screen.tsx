@@ -26,24 +26,40 @@ export function ErrorScreen({ retry }: { retry: () => void }) {
             <circle className={styles.orbit} cx="210" cy="170" r="124" />
             <circle className={styles.spark} cx="82" cy="111" r="5" />
             <circle className={styles.spark} cx="338" cy="248" r="6" />
-            <ellipse className={styles.shadow} cx="210" cy="268" rx="116" ry="15" />
+            <ellipse
+              className={styles.shadow}
+              cx="210"
+              cy="268"
+              rx="116"
+              ry="15"
+            />
             <path className={styles.sheet} d="M123 71h132l48 48v132H123V71Z" />
             <path className={styles.fold} d="M255 71v49h48" />
             <path className={styles.rule} d="M151 145h106M151 165h76" />
-            <path className={styles.chart} d="M151 218h27l16-28 20 43 23-38 17 23h12" />
+            <path
+              className={styles.chart}
+              d="M151 218h27l16-28 20 43 23-38 17 23h12"
+            />
             <circle className={styles.alert} cx="286" cy="190" r="36" />
             <path className={styles.alertMark} d="M286 171v23M286 205v1" />
           </svg>
         </div>
 
         <div className={styles.copy}>
-          <p className={styles.eyebrow}><span>500</span> INTERNAL SERVER ERROR</p>
+          <p className={styles.eyebrow}>
+            <span>500</span> INTERNAL SERVER ERROR
+          </p>
           <h1 id="server-error-title">We hit a snag.</h1>
           <p className={styles.message}>
-            Something went wrong while loading this page. Please try again, or head back home.
+            Something went wrong while loading this page. Please try again, or
+            head back home.
           </p>
           <div className={styles.actions}>
-            <button className={styles.retryButton} type="button" onClick={retry}>
+            <button
+              className={styles.retryButton}
+              type="button"
+              onClick={retry}
+            >
               <RotateCw size={18} aria-hidden="true" />
               Try again
             </button>

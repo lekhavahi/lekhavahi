@@ -27,7 +27,11 @@ const questions = [
 export function Questions() {
   const t = useTranslation();
   return (
-    <section className={styles.questions} id="questions" aria-labelledby="questions-title">
+    <section
+      className={styles.questions}
+      id="questions"
+      aria-labelledby="questions-title"
+    >
       <div className={styles.container}>
         <div>
           <h2 id="questions-title">{t("questions")}</h2>

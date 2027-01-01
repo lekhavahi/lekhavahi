@@ -1,11 +1,24 @@
 "use server";
 
 import { createHash } from "node:crypto";
+import { planName } from "../pricing/plans";
 
 export type ContactState = {
   sent?: boolean;
-  error?: "nameError" | "businessError" | "addressError" | "phoneError" | "messageError" | "sendError";
-  values?: { name: string; businessName: string; address: string; phone: string; message: string };
+  error?:
+    | "nameError"
+    | "businessError"
+    | "addressError"
+    | "phoneError"
+    | "messageError"
+    | "sendError";
+  values?: {
+    name: string;
+    businessName: string;
+    address: string;
+    phone: string;
+    message: string;
+  };
 };
 
 export async function sendMessage(
@@ -24,14 +37,23 @@ export async function sendMessage(
   if (!name || name.length > 100 || /[\r\n]/.test(name)) {
     return { values, error: "nameError" };
   }
-  if (!businessName || businessName.length > 150 || /[\r\n]/.test(businessName)) {
+  if (
+    !businessName ||
+    businessName.length > 150 ||
+    /[\r\n]/.test(businessName)
+  ) {
     return { values, error: "businessError" };
   }
   if (!address || address.length > 500) {
     return { values, error: "addressError" };
   }
   const digits = phone.replace(/\D/g, "");
-  if (phone.length > 30 || !/^\+?[0-9 ().-]+$/.test(phone) || digits.length < 7 || digits.length > 15) {
+  if (
+    phone.length > 30 ||
+    !/^\+?[0-9 ().-]+$/.test(phone) ||
+    digits.length < 7 ||
+    digits.length > 15
+  ) {
     return { values, error: "phoneError" };
   }
   if (message.length > 3000) {
@@ -46,12 +68,14 @@ export async function sendMessage(
   };
   if (!apiKey || !from) return failure;
 
+  const plan = planName(String(form.get("plan") ?? ""));
   const lines = [
     `Name: ${name}`,
     `Business name: ${businessName}`,
     `Phone: ${phone}`,
     `Business address: ${address}`,
   ];
+  if (plan) lines.unshift(`Plan enquiry: ${plan}`);
   if (message) lines.push("", "Message:", message);
 
   const body = JSON.stringify({

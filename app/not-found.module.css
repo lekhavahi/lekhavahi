@@ -78,7 +78,8 @@
   stroke-width: 5;
 }
 
-.pageLeft, .pageRight {
+.pageLeft,
+.pageRight {
   fill: var(--ivory);
   stroke: var(--gold);
   stroke-linejoin: round;
@@ -125,7 +126,10 @@
 
 .question {
   fill: var(--forest);
-  font: 700 34px var(--fraunces), Georgia, serif;
+  font:
+    700 34px var(--fraunces),
+    Georgia,
+    serif;
 }
 
 .copy {
@@ -187,7 +191,10 @@
 }
 
 @keyframes arrive {
-  from { opacity: 0; transform: translateY(12px); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
 @media (max-width: 760px) {

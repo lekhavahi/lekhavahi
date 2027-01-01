@@ -56,12 +56,22 @@ export function ReportsPreview() {
   const total = report.rows.reduce((sum, row) => sum + row.amount, 0);
 
   return (
-    <section className={styles.section} id="reports" aria-label={t("reportsPreview")}>
+    <section
+      className={styles.section}
+      id="reports"
+      aria-label={t("reportsPreview")}
+    >
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <h2>{t("due")} <em>{t("today")}</em></h2>
+          <h2>
+            {t("due")} <em>{t("today")}</em>
+          </h2>
           <p>{t("reportsText")}</p>
-          <div className={styles.options} role="group" aria-label={t("chooseReport")}>
+          <div
+            className={styles.options}
+            role="group"
+            aria-label={t("chooseReport")}
+          >
             {reports.map(({ label, icon: Icon }, index) => (
               <button
                 key={label}
@@ -83,7 +93,12 @@ export function ReportsPreview() {
             <dl>
               {report.rows.map(({ name, note, amount }) => (
                 <div key={name}>
-                  <dt>{name === "fromCustomers" || name === "toSuppliers" ? t(name) : name}<small>{t(note)}</small></dt>
+                  <dt>
+                    {name === "fromCustomers" || name === "toSuppliers"
+                      ? t(name)
+                      : name}
+                    <small>{t(note)}</small>
+                  </dt>
                   <dd>{rupees.format(amount)}</dd>
                 </div>
               ))}

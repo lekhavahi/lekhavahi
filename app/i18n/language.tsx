@@ -1,6 +1,11 @@
 "use client";
 
-import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useSyncExternalStore,
+} from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Languages } from "lucide-react";
 import { messages } from "./messages";
@@ -11,6 +16,12 @@ type Language = keyof typeof languages;
 type Message = keyof typeof messages;
 
 const LanguageContext = createContext<Language>("en");
+const pageTitles: Record<string, Message> = {
+  "/": "tagline",
+  "/contact": "contact",
+  "/our-story": "story",
+  "/pricing": "pricing",
+};
 const storageKey = "lekhavahi.language";
 let current: Language = "en";
 let storageAvailable = true;
@@ -29,7 +40,9 @@ function readLanguage() {
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  return () => { listeners.delete(listener); };
+  return () => {
+    listeners.delete(listener);
+  };
 }
 
 function selectLanguage(language: Language) {
@@ -43,24 +56,27 @@ function selectLanguage(language: Language) {
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const language = useSyncExternalStore(subscribe, readLanguage, () => "en" as Language);
+  const language = useSyncExternalStore(
+    subscribe,
+    readLanguage,
+    () => "en" as Language,
+  );
   const pathname = usePathname();
 
   useEffect(() => {
     document.documentElement.lang = `${language}-IN`;
-    document.body.classList.toggle(
-      "page-not-found",
-      !["/", "/contact", "/our-story"].includes(pathname),
-    );
-    const title = pathname === "/contact" ? "contact"
-      : pathname === "/our-story" ? "story"
-      : pathname === "/" ? "tagline"
-      : "notFoundTitle";
+    const title = pageTitles[pathname] ?? "notFoundTitle";
+    document.body.classList.toggle("page-not-found", title === "notFoundTitle");
     const text = messages[title][language].replace(/[.।]$/, "");
-    document.title = title === "tagline" ? `LekhaVahi | ${text}` : `${text} | LekhaVahi`;
+    document.title =
+      title === "tagline" ? `LekhaVahi | ${text}` : `${text} | LekhaVahi`;
   }, [language, pathname]);
 
-  return <LanguageContext.Provider value={language}>{children}</LanguageContext.Provider>;
+  return (
+    <LanguageContext.Provider value={language}>
+      {children}
+    </LanguageContext.Provider>
+  );
 }
 
 export function useTranslation() {
@@ -87,14 +103,22 @@ export function LanguageSelector() {
         onChange={(event) => selectLanguage(event.target.value as Language)}
       >
         {Object.entries(languages).map(([code, name]) => (
-          <option key={code} value={code} lang={code}>{name}</option>
+          <option key={code} value={code} lang={code}>
+            {name}
+          </option>
         ))}
       </select>
     </label>
   );
 }
 
-export function Navigation({ label, children }: { label: Message; children: React.ReactNode }) {
+export function Navigation({
+  label,
+  children,
+}: {
+  label: Message;
+  children: React.ReactNode;
+}) {
   const t = useTranslation();
   return <nav aria-label={t(label)}>{children}</nav>;
 }

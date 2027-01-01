@@ -46,12 +46,16 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   title: "LekhaVahi | Bookkeeping for Indian businesses",
-  description: "Create invoices, track payments and stock, and review GST for your business in one digital vahi.",
+  description:
+    "Create invoices, track payments and stock, and review GST for your business in one digital vahi.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${manrope.variable} ${fraunces.variable} ${gujarati.variable} ${hindi.variable}`}>
+    <html
+      lang="en-IN"
+      className={`${manrope.variable} ${fraunces.variable} ${gujarati.variable} ${hindi.variable}`}
+    >
       <body>
         <LanguageProvider>
           <SiteFrame>{children}</SiteFrame>

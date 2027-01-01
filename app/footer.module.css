@@ -15,11 +15,15 @@
 .identity span {
   display: block;
   color: var(--gold);
-  font: 500 21px var(--gujarati), sans-serif;
+  font:
+    500 21px var(--gujarati),
+    sans-serif;
   margin-block: 12px;
 }
 
-.identity p, .bottom, .columns nav a {
+.identity p,
+.bottom,
+.columns nav a {
   color: #c9dcd5;
 }
 
@@ -30,12 +34,15 @@
 }
 
 .columns nav h2 {
-  font: 700 16px var(--manrope), sans-serif;
+  font:
+    700 16px var(--manrope),
+    sans-serif;
   letter-spacing: 0;
   margin-block: 8px 12px;
 }
 
-.columns nav a, .bottom a {
+.columns nav a,
+.bottom a {
   display: inline-flex;
   align-items: center;
   gap: 6px;

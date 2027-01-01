@@ -41,23 +41,34 @@ body.page-server-error footer {
   display: none;
 }
 
-h1, h2, h3, p {
+h1,
+h2,
+h3,
+p {
   margin: 0;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--fraunces), Georgia, serif;
   font-weight: 450;
-  font-variation-settings: "SOFT" 45, "WONK" 1;
+  font-variation-settings:
+    "SOFT" 45,
+    "WONK" 1;
   line-height: 1.08;
   letter-spacing: -0.045em;
 }
 
-a, button {
+a,
+button {
   color: inherit;
   font: inherit;
   text-decoration: none;
-  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out,
+    border-color 150ms ease-out;
 }
 
 button {
@@ -79,7 +90,9 @@ button {
     scroll-behavior: auto;
   }
 
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
   }
@@ -97,7 +110,8 @@ html:is(:lang(gu), :lang(hi)) body {
   font-family: var(--script), var(--manrope), sans-serif;
 }
 
-html:is(:lang(gu), :lang(hi)) :is(h1, h2, h3, blockquote, blockquote p, input, textarea) {
+html:is(:lang(gu), :lang(hi))
+  :is(h1, h2, h3, blockquote, blockquote p, input, textarea) {
   font-family: var(--script), var(--manrope), sans-serif;
   letter-spacing: normal;
   line-height: 1.35;

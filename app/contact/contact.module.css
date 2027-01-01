@@ -12,11 +12,14 @@
   font-size: clamp(48px, 6vw, 84px);
 }
 
-.intro em, .intro a, .confirmation svg {
+.intro em,
+.intro a,
+.confirmation svg {
   color: var(--jade);
 }
 
-.intro p, .confirmation p {
+.intro p,
+.confirmation p {
   margin-block: 20px;
   color: var(--ink);
   font-size: 18px;
@@ -24,7 +27,8 @@
   max-width: 24em;
 }
 
-.intro a, .form button {
+.intro a,
+.form button {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -35,7 +39,8 @@
   text-decoration: underline;
 }
 
-.form, .confirmation {
+.form,
+.confirmation {
   background: #fffefa;
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -47,6 +52,11 @@
   gap: 20px;
 }
 
+.plan {
+  color: var(--jade);
+  font-weight: 700;
+}
+
 .form label {
   display: grid;
   gap: 8px;
@@ -54,7 +64,8 @@
   font-weight: 650;
 }
 
-.form input, .form textarea {
+.form input,
+.form textarea {
   width: 100%;
   min-width: 0;
   background: white;
@@ -62,7 +73,9 @@
   border-radius: 8px;
   padding: 12px 14px;
   color: var(--forest);
-  font: 400 16px/1.5 var(--manrope), sans-serif;
+  font:
+    400 16px/1.5 var(--manrope),
+    sans-serif;
 }
 
 .form textarea {
@@ -84,7 +97,7 @@
 
 .form button:disabled {
   cursor: wait;
-  opacity: .75;
+  opacity: 0.75;
 }
 
 .form [role="alert"] {

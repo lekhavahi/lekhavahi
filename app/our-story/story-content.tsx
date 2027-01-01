@@ -32,10 +32,10 @@ export default function OurStory() {
       <header className={styles.hero}>
         <div>
           <h1>{t("story")}</h1>
-          <p className={styles.tagline}>{t("roots")} <em>{t("tomorrow")}</em></p>
-          <p>
-            {t("storyIntro")}
+          <p className={styles.tagline}>
+            {t("roots")} <em>{t("tomorrow")}</em>
           </p>
+          <p>{t("storyIntro")}</p>
         </div>
         <Image
           src="/vahi.webp"
@@ -47,25 +47,34 @@ export default function OurStory() {
         />
       </header>
       <nav className={styles.contents} aria-label={t("onPage")}>
-        {chapters.map(([id, title]) => <a key={id} href={`#${id}`}>{t(title)}</a>)}
+        {chapters.map(([id, title]) => (
+          <a key={id} href={`#${id}`}>
+            {t(title)}
+          </a>
+        ))}
       </nav>
 
       <section id="name" className={styles.chapter}>
         <div>
-          <span lang="gu" className={styles.gujarati}>લેખાવહી</span>
+          <span lang="gu" className={styles.gujarati}>
+            લેખાવહી
+          </span>
           <h2>{t("twoWords")}</h2>
         </div>
         <div>
-          <p>
-            {t("history")}
-          </p>
+          <p>{t("history")}</p>
           <dl className={styles.words}>
             <div>
-              <dt>{t("lekha")} {t("lekha") !== "લેખા" && <span lang="gu">લેખા</span>}</dt>
+              <dt>
+                {t("lekha")}{" "}
+                {t("lekha") !== "લેખા" && <span lang="gu">લેખા</span>}
+              </dt>
               <dd>{t("lekhaText")}</dd>
             </div>
             <div>
-              <dt>{t("vahi")} {t("vahi") !== "વહી" && <span lang="gu">વહી</span>}</dt>
+              <dt>
+                {t("vahi")} {t("vahi") !== "વહી" && <span lang="gu">વહી</span>}
+              </dt>
               <dd>{t("vahiText")}</dd>
             </div>
           </dl>
@@ -81,25 +90,39 @@ export default function OurStory() {
           <p>{t("leaves")}</p>
           <dl className={styles.meanings}>
             <div>
-              <dt>{t("forest")} <span>{t("foundation")}</span></dt>
+              <dt>
+                {t("forest")} <span>{t("foundation")}</span>
+              </dt>
               <dd>{t("foundationText")}</dd>
             </div>
             <div>
-              <dt>{t("jade")} <span>{t("growth")}</span></dt>
+              <dt>
+                {t("jade")} <span>{t("growth")}</span>
+              </dt>
               <dd>{t("growthText")}</dd>
             </div>
             <div>
-              <dt>{t("gold")} <span>{t("prosperity")}</span></dt>
+              <dt>
+                {t("gold")} <span>{t("prosperity")}</span>
+              </dt>
               <dd>{t("prosperityText")}</dd>
             </div>
           </dl>
         </div>
       </section>
 
-      <section id="trust" className={styles.verse} aria-labelledby="trust-title">
+      <section
+        id="trust"
+        className={styles.verse}
+        aria-labelledby="trust-title"
+      >
         <h2 id="trust-title">{t("trust")}</h2>
         <figure>
-          <blockquote lang="gu">જિહ્વા થકી અસત્ય ન બોલે,<br />પરધન નવ ઝાલે હાથ રે.</blockquote>
+          <blockquote lang="gu">
+            જિહ્વા થકી અસત્ય ન બોલે,
+            <br />
+            પરધન નવ ઝાલે હાથ રે.
+          </blockquote>
           <figcaption>
             <a href="https://gu.wikisource.org/wiki/વૈષ્ણવજન_તો_તેને_રે_કહીયે">
               {t("verseSource")}
@@ -107,23 +130,22 @@ export default function OurStory() {
           </figcaption>
         </figure>
         <p>{t("verseMeaning")}</p>
-        <p>
-          {t("trustText")}
-        </p>
+        <p>{t("trustText")}</p>
       </section>
 
       <section id="ledger" className={styles.chapter}>
         <div>
           <h2>{t("saleJourney")}</h2>
-          <p>
-            {t("saleText")}
-          </p>
+          <p>{t("saleText")}</p>
           <Link href="/#preview">{t("tryGst")}</Link>
         </div>
         <div className={styles.tools}>
           {tools.map(({ title, text }, index) => (
             <details key={title} open={index === 0}>
-              <summary>{t(title)}<Plus aria-hidden="true" size={22} /></summary>
+              <summary>
+                {t(title)}
+                <Plus aria-hidden="true" size={22} />
+              </summary>
               <p>{t(text)}</p>
             </details>
           ))}
@@ -134,7 +156,9 @@ export default function OurStory() {
         <h2>{t("founderNote")}</h2>
         <blockquote>
           <p>{t("belief")}</p>
-          <p>{t("reason")} {t("founderQuote")}</p>
+          <p>
+            {t("reason")} {t("founderQuote")}
+          </p>
           <p>{t("goal")}</p>
         </blockquote>
         <p className={styles.signature}>{t("founder")}, LekhaVahi</p>

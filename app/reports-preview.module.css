@@ -69,7 +69,10 @@
 }
 
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(6px); }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 
 .report h3 {
@@ -82,7 +85,8 @@
   color: #cfdfd9;
 }
 
-.report dl, .report dd {
+.report dl,
+.report dd {
   margin: 0;
 }
 
@@ -138,7 +142,8 @@
 }
 
 @media (max-width: 500px) {
-  .copy p, .report p {
+  .copy p,
+  .report p {
     font-size: 16px;
   }
 

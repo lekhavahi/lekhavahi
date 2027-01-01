@@ -66,7 +66,11 @@ export function AppPreview() {
   return (
     <section className={styles.preview} id="preview" aria-label={t("preview")}>
       <div className={styles.container}>
-        <div className={styles.controls} role="group" aria-label={t("chooseFeature")}>
+        <div
+          className={styles.controls}
+          role="group"
+          aria-label={t("chooseFeature")}
+        >
           {features.map(({ label, icon: Icon }, index) => (
             <button
               key={label}
@@ -89,11 +93,20 @@ export function AppPreview() {
             </div>
             {"rows" in feature ? (
               <div className={styles.ledger}>
-                <h3>{t(feature.example)}<span>{feature.reference === "dal" ? t("dal") : feature.reference}</span></h3>
+                <h3>
+                  {t(feature.example)}
+                  <span>
+                    {feature.reference === "dal" ? t("dal") : feature.reference}
+                  </span>
+                </h3>
                 <dl>
                   {[...feature.rows, feature.total].map(([label, value]) => (
                     <div key={label}>
-                      <dt>{t(label)}{label === "dal" && ` · 20 ${t("kg")}`}{label === "bill" && " INV-1042"}</dt>
+                      <dt>
+                        {t(label)}
+                        {label === "dal" && ` · 20 ${t("kg")}`}
+                        {label === "bill" && " INV-1042"}
+                      </dt>
                       <dd>{value.replace("kg", t("kg"))}</dd>
                     </div>
                   ))}
@@ -109,11 +122,26 @@ export function AppPreview() {
   );
 }
 
-type Period = { label: "april" | "quarter"; sales: string; purchases: string; payable: readonly number[] };
+type Period = {
+  label: "april" | "quarter";
+  sales: string;
+  purchases: string;
+  payable: readonly number[];
+};
 
 const periods: Period[] = [
-  { label: "april", sales: "18400", purchases: "11200", payable: [1200, 3000, 3000] },
-  { label: "quarter", sales: "58200", purchases: "35800", payable: [4400, 9000, 9000] },
+  {
+    label: "april",
+    sales: "18400",
+    purchases: "11200",
+    payable: [1200, 3000, 3000],
+  },
+  {
+    label: "quarter",
+    sales: "58200",
+    purchases: "35800",
+    payable: [4400, 9000, 9000],
+  },
 ];
 
 const rupees = new Intl.NumberFormat("en-IN", {
@@ -125,13 +153,17 @@ const rupees = new Intl.NumberFormat("en-IN", {
 
 function toPaise(value: string) {
   const amount = value.trim().replace(/^₹\s*/, "");
-  if (!/^(?:\d+|\d{1,3}(?:,\d{2})*,\d{3})(?:\.\d{0,2})?$/.test(amount)) return null;
+  if (!/^(?:\d+|\d{1,3}(?:,\d{2})*,\d{3})(?:\.\d{0,2})?$/.test(amount))
+    return null;
   const [whole, fraction = ""] = amount.replaceAll(",", "").split(".");
   if (whole.length > 12) return null;
   return Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
 }
 
-function GstSummary({ amounts, setAmounts }: {
+function GstSummary({
+  amounts,
+  setAmounts,
+}: {
   amounts: Period[];
   setAmounts: (amounts: Period[]) => void;
 }) {
@@ -142,10 +174,15 @@ function GstSummary({ amounts, setAmounts }: {
   const sales = toPaise(period.sales);
   const purchases = toPaise(period.purchases);
   const net = sales !== null && purchases !== null ? sales - purchases : null;
-  const isSample = sales === toPaise(sample.sales) && purchases === toPaise(sample.purchases);
+  const isSample =
+    sales === toPaise(sample.sales) && purchases === toPaise(sample.purchases);
 
   function update(field: "sales" | "purchases", value: string) {
-    setAmounts(amounts.map((item, i) => i === index ? { ...item, [field]: value } : item));
+    setAmounts(
+      amounts.map((item, i) =>
+        i === index ? { ...item, [field]: value } : item,
+      ),
+    );
   }
 
   return (
@@ -189,15 +226,17 @@ function GstSummary({ amounts, setAmounts }: {
       </div>
       <output className={styles.estimate}>
         {t("estimate")}
-        <strong>{net === null ? "—" : rupees.format(Math.max(net, 0) / 100)}</strong>
+        <strong>
+          {net === null ? "—" : rupees.format(Math.max(net, 0) / 100)}
+        </strong>
         {net !== null && net < 0 && (
-          <span>{t("unused")} {rupees.format(-net / 100)}</span>
+          <span>
+            {t("unused")} {rupees.format(-net / 100)}
+          </span>
         )}
       </output>
       <div className={styles.gstHelp} id="gst-hint">
-        {net === null
-          ? t("invalid")
-          : t("gstHint")}
+        {net === null ? t("invalid") : t("gstHint")}
       </div>
       {isSample ? (
         <details>
@@ -205,7 +244,9 @@ function GstSummary({ amounts, setAmounts }: {
           <dl>
             {["IGST", "CGST", "SGST"].map((label, i) => (
               <div key={label}>
-                <dt>{label} {t("payable")}</dt>
+                <dt>
+                  {label} {t("payable")}
+                </dt>
                 <dd>{rupees.format(sample.payable[i])}</dd>
               </div>
             ))}
@@ -215,7 +256,9 @@ function GstSummary({ amounts, setAmounts }: {
         <button
           type="button"
           className={styles.reset}
-          onClick={() => setAmounts(amounts.map((item, i) => i === index ? sample : item))}
+          onClick={() =>
+            setAmounts(amounts.map((item, i) => (i === index ? sample : item)))
+          }
         >
           {t("reset")}
         </button>

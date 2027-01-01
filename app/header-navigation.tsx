@@ -3,7 +3,16 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, ChartNoAxesCombined, House, Mail, Menu, ReceiptIndianRupee, Smartphone, X } from "lucide-react";
+import {
+  BookOpen,
+  ChartNoAxesCombined,
+  House,
+  Mail,
+  Menu,
+  ReceiptIndianRupee,
+  Smartphone,
+  X,
+} from "lucide-react";
 import { AppLink } from "./app-link";
 import { LanguageSelector, Navigation, useTranslation } from "./i18n/language";
 import styles from "./header-navigation.module.css";
@@ -12,7 +21,7 @@ const links = [
   { label: "home", href: "/", icon: House },
   { label: "preview", href: "/#preview", icon: Smartphone },
   { label: "reports", href: "/#reports", icon: ChartNoAxesCombined },
-  { label: "pricing", href: "/#pricing", icon: ReceiptIndianRupee },
+  { label: "pricing", href: "/pricing", icon: ReceiptIndianRupee },
   { label: "story", href: "/our-story", icon: BookOpen },
   { label: "contact", href: "/contact", icon: Mail },
 ] as const;
@@ -74,7 +83,11 @@ export function HeaderNavigation() {
         <div className={styles.panel}>
           <div className={styles.heading}>
             <h2 id="menu-title">{t("menu")}</h2>
-            <button type="button" aria-label={t("closeMenu")} onClick={() => drawer.current?.close()}>
+            <button
+              type="button"
+              aria-label={t("closeMenu")}
+              onClick={() => drawer.current?.close()}
+            >
               <X size={24} aria-hidden="true" />
             </button>
           </div>

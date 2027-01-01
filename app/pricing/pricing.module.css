@@ -1,0 +1,174 @@
+.pricing {
+  width: min(90%, 1160px);
+  margin-inline: auto;
+  padding-block: clamp(48px, 6vw, 88px);
+}
+
+.pricing h1 {
+  font-size: clamp(42px, 5vw, 72px);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.intro, .custom p {
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 17px;
+}
+
+.intro {
+  margin: 16px auto 48px;
+  text-align: center;
+  max-width: 46em;
+  text-wrap: balance;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  background: #fffefa;
+  padding: clamp(24px, 2.5vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.plan h2, .custom h2 {
+  font-size: 32px;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-block: 18px 24px;
+  color: var(--ink);
+}
+
+.price strong {
+  font-size: 48px;
+  font-weight: 650;
+  letter-spacing: -.05em;
+  color: var(--forest);
+}
+
+.included {
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-weight: 700;
+}
+
+.plan ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 32px;
+  display: grid;
+  gap: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.plan li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.plan svg {
+  flex-shrink: 0;
+  color: var(--jade);
+  margin-top: 3px;
+}
+
+.action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: auto;
+  padding: 14px 20px;
+  border-radius: 100px;
+  border: 1px solid var(--forest);
+  font-weight: 650;
+  text-align: center;
+}
+
+.action:hover, .custom .action {
+  background: var(--forest);
+  color: white;
+}
+
+.plan:nth-child(2) {
+  background: var(--forest);
+  color: var(--ivory);
+  border-color: var(--forest);
+}
+
+.plan:nth-child(2) :is(.price, ul) {
+  color: #d2e3dc;
+}
+
+.plan:nth-child(2) :is(strong, svg) {
+  color: var(--gold);
+}
+
+.plan:nth-child(2) .included {
+  border-color: #42615a;
+}
+
+.plan:nth-child(2) .action {
+  background: var(--ivory);
+  color: var(--forest);
+}
+
+.plan:nth-child(2) .action:hover {
+  background: var(--gold);
+}
+
+.plan:nth-child(2) .action:focus-visible {
+  outline-color: var(--gold);
+}
+
+.custom {
+  margin-top: 24px;
+  padding: clamp(24px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-radius: 18px;
+  background: #e3ede7;
+}
+
+.custom p {
+  max-width: 38em;
+  margin-top: 12px;
+}
+
+.custom .action {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.custom .action:hover {
+  background: var(--jade);
+}
+
+@media (max-width: 900px) {
+  .pricing {
+    max-width: 560px;
+  }
+
+  .plans {
+    grid-template-columns: 1fr;
+  }
+
+  .custom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
